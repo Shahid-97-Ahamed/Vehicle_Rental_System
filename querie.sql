@@ -1,3 +1,5 @@
+-- Query 1: JOIN
+
 SELECT
     b.booking_id,
     u.name AS customer_name,
@@ -13,3 +15,41 @@ INNER JOIN vehicles v
     ON b.vehicle_id = v.vehicle_id;
 
 
+-- Query 2: EXISTS
+
+SELECT
+    v.vehicle_id,
+    v.vehicle_name,
+    v.vehicle_type,
+    v.model,
+    v.price_per_day
+FROM vehicles v
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM bookings b
+    WHERE b.vehicle_id = v.vehicle_id
+);
+
+-- Query 3: WHERE
+SELECT
+    vehicle_id,
+    vehicle_name,
+    vehicle_type,
+    model,
+    price_per_day
+FROM vehicles
+WHERE availability_status = 'available'
+  AND vehicle_type = 'Car';
+
+-- Query 4: GROUP BY and HAVING
+SELECT
+    v.vehicle_id,
+    v.vehicle_name,
+    COUNT(b.booking_id) AS total_bookings
+FROM vehicles v
+JOIN bookings b
+    ON v.vehicle_id = b.vehicle_id
+GROUP BY
+    v.vehicle_id,
+    v.vehicle_name
+HAVING COUNT(b.booking_id) > 2;
